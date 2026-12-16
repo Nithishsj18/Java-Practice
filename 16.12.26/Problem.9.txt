@@ -1,0 +1,41 @@
+import java.util.*;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+public class Main {
+    public static void main(String[] args) {
+
+        CopyOnWriteArrayList<Integer> list =
+                new CopyOnWriteArrayList<>();
+
+        list.addAll(Arrays.asList(
+                10, 20, 30, 40, 50, 60, 70));
+
+        System.out.println("Original: " + list);
+
+        // remove(index)
+        list.remove(0);
+        System.out.println("remove(index): " + list);
+
+        // remove(object)
+        list.remove(Integer.valueOf(30));
+        System.out.println("remove(object): " + list);
+
+        // removeAll()
+        list.removeAll(Arrays.asList(40, 50));
+        System.out.println("removeAll(): " + list);
+
+        // retainAll()
+        list.retainAll(Arrays.asList(20, 60, 100));
+        System.out.println("retainAll(): " + list);
+
+        // removeIf()
+        list.addAll(Arrays.asList(70, 80, 90));
+
+        list.removeIf(n -> n > 60);
+        System.out.println("removeIf(): " + list);
+
+        // clear()
+        list.clear();
+        System.out.println("clear(): " + list);
+    }
+}

@@ -1,0 +1,52 @@
+import java.util.*;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+public class Main {
+    public static void main(String[] args) {
+
+        CopyOnWriteArrayList<String> list =
+                new CopyOnWriteArrayList<>();
+
+        list.addAll(Arrays.asList(
+                "Arun", "David", "Kumar",
+                "Ravi", "David"));
+
+        System.out.println("Original: " + list);
+
+        // get()
+        System.out.println("get(1): " + list.get(1));
+
+        // set()
+        list.set(1, "Bala");
+        System.out.println("set(): " + list);
+
+        // indexOf()
+        System.out.println("indexOf(David): "
+                + list.indexOf("David"));
+
+        // lastIndexOf()
+        System.out.println("lastIndexOf(David): "
+                + list.lastIndexOf("David"));
+
+        // contains()
+        System.out.println("contains(Arun): "
+                + list.contains("Arun"));
+
+        // containsAll()
+        System.out.println("containsAll(): "+ list.containsAll(Arrays.asList("Arun", "Kumar")));
+
+        // size()
+        System.out.println("size(): " + list.size());
+
+        // isEmpty()
+        System.out.println("isEmpty(): " + list.isEmpty());
+
+        // toArray()
+        System.out.println("toArray(): "
+                + Arrays.toString(list.toArray()));
+
+        // subList()
+        System.out.println("subList(1, 4): "
+                + list.subList(1, 4));
+    }
+}

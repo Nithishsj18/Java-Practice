@@ -1,0 +1,38 @@
+import java.util.*;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+public class Main {
+    public static void main(String[] args) {
+
+        CopyOnWriteArrayList<String> list =
+                new CopyOnWriteArrayList<>();
+
+        // add()
+        list.add("Arun");
+        list.add("David");
+        list.add("Kumar");
+        System.out.println("add(): " + list);
+
+        // add(index, element)
+        list.add(1, "Bala");
+        System.out.println("add(index): " + list);
+
+        // addAll()
+        list.addAll(Arrays.asList("Ravi", "John"));
+        System.out.println("addAll(): " + list);
+
+        // addAll(index, collection)
+        list.addAll(2, Arrays.asList("Ram", "Sam"));
+        System.out.println("addAll(index): " + list);
+
+        // addIfAbsent()
+        list.addIfAbsent("Arun");
+        list.addIfAbsent("Vijay");
+        System.out.println("addIfAbsent(): " + list);
+
+        // addAllAbsent()
+        list.addAllAbsent(Arrays.asList(
+                "David", "Ajay", "Kiran"));
+        System.out.println("addAllAbsent(): " + list);
+    }
+}
