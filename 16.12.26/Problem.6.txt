@@ -1,0 +1,25 @@
+import java.util.concurrent.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        ConcurrentHashMap<Integer, String> map =
+                new ConcurrentHashMap<>();
+
+        map.put(1, "Java");
+        map.put(2, "Python");
+        map.put(3, "C++");
+        map.put(4, "JavaScript");
+
+        String result = map.search(1, (key, value) -> {
+
+            if (value.equals("Java")) {
+                return value;
+            }
+
+            return null;
+        });
+
+        System.out.println(result);
+    }
+}
