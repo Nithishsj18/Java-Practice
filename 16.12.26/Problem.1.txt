@@ -1,0 +1,17 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Map<Integer, Integer> map = new HashMap<>();
+
+        map.put(1, 10);
+        map.put(2, 20);
+
+        map.compute(1, (key, value) -> value + 5);
+
+        map.compute(3, (key, value) -> 30);
+
+        System.out.println(map);s
+    }
+}
