@@ -1,0 +1,19 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Map<String, Integer> map = new HashMap<>();
+
+        map.put("Java", 10);
+        map.put("Python", 20);
+
+        map.merge("Java", 5, (oldValue, newValue) ->
+                oldValue + newValue);
+
+        map.merge("C++", 15, (oldValue, newValue) ->
+                oldValue + newValue);
+                
+              System.out.println(map);
+    }
+}
