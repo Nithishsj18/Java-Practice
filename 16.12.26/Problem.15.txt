@@ -1,0 +1,18 @@
+import java.util.*;
+enum Traffic {
+    RED, YELLOW, GREEN
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        EnumSet<Traffic> set =
+            EnumSet.allOf(Traffic.class);
+
+        set.remove(Traffic.RED);
+
+        System.out.println(set.contains(Traffic.GREEN));
+
+        System.out.println(set);
+    }
+}

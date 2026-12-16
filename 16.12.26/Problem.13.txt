@@ -1,0 +1,20 @@
+import java.util.*;
+enum Day {
+    MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY
+}
+public class Main {
+    public static void main(String[] args) {
+      EnumSet<Day> set1 =EnumSet.noneOf(Day.class);
+EnumSet<Day> set2 =EnumSet.allOf(Day.class);
+EnumSet<Day> set3 =EnumSet.of(Day.MONDAY, Day.FRIDAY);
+EnumSet<Day> set4 =EnumSet.range(Day.MONDAY, Day.WEDNESDAY);
+EnumSet<Day> set5 =EnumSet.copyOf(set3);
+EnumSet<Day> set6 =EnumSet.complementOf(set3);
+System.out.println(set1);
+System.out.println(set2);
+System.out.println(set3);
+System.out.println(set4);
+System.out.println(set5);
+System.out.println(set6);
+    }
+}

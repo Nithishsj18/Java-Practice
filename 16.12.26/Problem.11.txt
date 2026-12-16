@@ -1,0 +1,19 @@
+import java.util.*;
+
+enum Day {
+    MONDAY, TUESDAY, WEDNESDAY
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        EnumMap<Day, String> map =
+            new EnumMap<>(Day.class);
+
+        map.put(Day.MONDAY, "Java");
+        map.put(Day.TUESDAY, "Python");
+        map.put(Day.WEDNESDAY, "SQL");
+
+        System.out.println(map);
+    }
+}

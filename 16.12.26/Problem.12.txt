@@ -1,0 +1,19 @@
+import java.util.*;
+
+enum Day {
+    MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        EnumSet<Day> set =
+            EnumSet.noneOf(Day.class);
+
+        set.add(Day.MONDAY);
+        set.add(Day.WEDNESDAY);
+        set.add(Day.FRIDAY);
+
+        System.out.println(set);
+    }
+}

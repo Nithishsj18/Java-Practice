@@ -1,0 +1,19 @@
+import java.util.*;
+enum Day {
+    MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY
+}
+public class Main {
+    public static void main(String[] args) {
+EnumSet<Day> set1 =EnumSet.of(Day.MONDAY, Day.TUESDAY, Day.WEDNESDAY);
+EnumSet<Day> set2 =EnumSet.of(Day.TUESDAY, Day.WEDNESDAY, Day.FRIDAY);
+EnumSet<Day> union = EnumSet.copyOf(set1);
+union.addAll(set2);
+EnumSet<Day> intersection = EnumSet.copyOf(set1);
+intersection.retainAll(set2);
+EnumSet<Day> difference = EnumSet.copyOf(set1);
+difference.removeAll(set2);
+System.out.println(union);
+System.out.println(intersection);
+System.out.println(difference);
+    }
+}
