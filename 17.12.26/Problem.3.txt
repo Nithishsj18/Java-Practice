@@ -1,0 +1,25 @@
+import java.util.*;
+class Student implements Comparable<Student> {
+    int marks;
+    String name;
+    Student(String name, int marks) {
+        this.name = name;
+        this.marks = marks;
+    }
+    public int compareTo(Student s) {
+        return Integer.compare(this.marks, s.marks);
+    }
+    public String toString() {
+        return name + " " + marks;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        List<Student> list = new ArrayList<>();
+        list.add(new Student("Arun", 80));
+        list.add(new Student("David", 95));
+        list.add(new Student("Kumar", 70));
+        Collections.sort(list);
+        System.out.println(list);
+    }
+}

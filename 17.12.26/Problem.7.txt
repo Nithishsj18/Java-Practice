@@ -1,0 +1,10 @@
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>();
+        map.put("Apple", 2);
+        map.merge("Apple", 3, Integer::sum);
+        map.merge("Mango", 1, Integer::sum);
+        System.out.println(map);
+    }
+}
