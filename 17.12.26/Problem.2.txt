@@ -1,0 +1,47 @@
+import java.util.*;
+class TimeMap {
+    class Pair {
+        String value;
+        int timestamp;
+        Pair(String value, int timestamp) {
+            this.value = value;
+            this.timestamp = timestamp;
+        }
+    }
+    HashMap<String, List<Pair>> map = new HashMap<>();
+    public void set(String key, String value, int timestamp) {
+        map.computeIfAbsent(
+            key, k -> new ArrayList<>()
+        ).add(new Pair(value, timestamp));
+    }
+    public String get(String key, int timestamp) {
+        if (!map.containsKey(key))
+            return "";
+        List<Pair> list = map.get(key);
+        int left = 0;
+        int right = list.size() - 1;
+        String result = "";
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            if (list.get(mid).timestamp <= timestamp) {
+                result = list.get(mid).value;
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+        return result;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        TimeMap timeMap = new TimeMap();
+        timeMap.set("Java", "Basic", 1);
+        timeMap.set("Java", "Intermediate", 3);
+        timeMap.set("Java", "Advanced", 5);
+        System.out.println(timeMap.get("Java", 1));
+        System.out.println(timeMap.get("Java", 4));
+        System.out.println(timeMap.get("Java", 5));
+        System.out.println(timeMap.get("Java", 7));
+    }
+}
